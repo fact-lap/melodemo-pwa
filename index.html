@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#1a1a1a" />
+    <title>MeloDemo</title>
+    <script type="module" crossorigin src="./assets/index-CY1dxXF8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bp2kou_R.css">
+  <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+  <body>
+    <header>
+      <h1>MeloDemo</h1>
+      <nav id="tabs">
+        <button data-tab="keyboard" class="tab active">🎹 鍵盤</button>
+        <button data-tab="hum" class="tab">🎤 哼唱</button>
+        <button data-tab="library" class="tab">📚 本機</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="view-keyboard" class="view active">
+        <div class="controls">
+          <button id="kb-record" class="btn primary">● 開始錄</button>
+          <span id="kb-status" class="status">準備就緒</span>
+          <button id="kb-save" class="btn" disabled>💾 儲存 MIDI</button>
+        </div>
+        <div id="kb-midi-info" class="meta"></div>
+        <div id="keyboard"></div>
+        <p class="hint">外接 MIDI 鍵盤插 USB 即用 (Web MIDI)。屏幕按掣亦可。預設單音 (monophonic)。</p>
+      </section>
+
+      <section id="view-hum" class="view">
+        <div class="controls">
+          <button id="hum-record" class="btn primary">● 開始哼</button>
+          <span id="hum-status" class="status">準備就緒</span>
+          <button id="hum-save" class="btn" disabled>💾 儲存 audio</button>
+        </div>
+        <div id="hum-meter" class="meter"><div id="hum-meter-bar"></div></div>
+        <audio id="hum-playback" controls hidden></audio>
+        <p class="hint">哼好後上傳 → Mac watcher 用 basic-pitch 轉 MIDI（單音 / 準）。</p>
+      </section>
+
+      <section id="view-library" class="view">
+        <h2>本機暫存</h2>
+        <ul id="library-list"></ul>
+        <p class="hint">未儲存到 iCloud 嘅 demo 留喺度。撳「分享」分發到 Files / iCloud。</p>
+      </section>
+    </main>
+
+    <footer>
+      <small>v0.1 · cloud target = <span id="cloud-target">iCloud/MeloDemo</span></small>
+    </footer>
+
+  </body>
+</html>
